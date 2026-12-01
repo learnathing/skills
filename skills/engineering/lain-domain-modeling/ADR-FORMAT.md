@@ -22,6 +22,10 @@ Only include these when they add genuine value. Most ADRs won't need them.
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out
 
+## When a decision changes
+
+The code says _what_ the app does and stays the source of truth for it; an ADR adds _why_. When the code moves on from an ADR, write a new ADR for the new decision and list the old approach in its Considered Options ("we did this, and dropped it, because..."). Mark the old ADR `superseded by ADR-NNNN` instead of deleting it, so the decision history stays readable without digging through Git.
+
 ## Numbering
 
 Scan `docs/adr/` for the highest existing number and increment by one.

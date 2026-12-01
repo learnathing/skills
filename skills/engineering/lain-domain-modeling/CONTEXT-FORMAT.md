@@ -23,6 +23,7 @@ Use the existing project layout and names. This format records necessary project
 - **Record necessary distinctions.** Define the local meaning, not every standard concept the project uses. General timeout, API or utility definitions need no entry when their ordinary meanings suffice.
 - **Keep aliases proportionate.** An optional `_Also called_` note can explain a real legacy alias. Use `_Avoid_` only for a term that would cause a material misunderstanding here, with the reason. Do not blacklist harmless synonyms or invent aliases to fill the format.
 - **Explain enough to distinguish the concept.** Prefer a short definition and add an example only when it separates plausible meanings. Do not turn a glossary into a specification or implementation notebook.
+- **Bold other glossary terms inside a definition.** When a definition mentions another entry, write it as `**Order**`, and let the sentence around it say how the two relate.
 - **Group only when useful.** A single cohesive context needs no subheadings or map. Preserve genuine differences between contexts instead of forcing one global definition.
 
 ## Single vs multi-context repos
