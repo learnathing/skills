@@ -83,6 +83,12 @@ test("adopted upstream fixes remain in their skills", () => {
   const gh = read("skills/engineering/lain-setup-matt-pocock-skills/issue-tracker-github.md");
   assert.match(gh, /gh repo view --json nameWithOwner/);
   assert.match(gh, /drops the comment/);
+  assert.match(gh, /issues\/<map>\/sub_issues/);
+  assert.doesNotMatch(gh, /Frontier query.*gh issue list --state open/);
+  assert.match(read("skills/engineering/lain-domain-modeling/CONTEXT-FORMAT.md"), /Bold other glossary terms inside a definition/);
+  const adr = read("skills/engineering/lain-domain-modeling/ADR-FORMAT.md");
+  assert.match(adr, /## When a decision changes/);
+  assert.match(adr, /superseded by ADR-NNNN` instead of deleting it/);
   assert.match(read("skills/engineering/lain-setup-matt-pocock-skills/issue-tracker-gitlab.md"), /-O json/);
   const setup = read("skills/engineering/lain-setup-matt-pocock-skills/SKILL.md");
   assert.match(setup, /run them only after the user confirms/);

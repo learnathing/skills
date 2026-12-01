@@ -56,6 +56,8 @@ Not by itself. [Grill with docs](https://aihero.dev/skills-grill-with-docs) load
 - A question identifies a real behavioral difference and offers a recommendation.
 - A needed local definition remains understandable outside the original conversation.
 - Standard facts, unaccepted proposals and project decisions are not mixed together.
+- A definition that mentions another glossary term bolds it and says how the two relate.
+- A reversed decision gets a new ADR naming the dropped approach, and the old ADR stays, marked superseded.
 
 ## Where it fits
 
