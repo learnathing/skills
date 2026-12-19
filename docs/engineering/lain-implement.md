@@ -1,59 +1,68 @@
 ## What it does
 
-`lain-implement` builds one bounded issue or settled request. It restores the source contract, reconciles it with actual code and data constraints, drives TDD, reviews the working tree and commits only task-owned changes after the required gate.
+`lain-implement` builds one bounded issue or settled request and commits it. It states the boundaries of the work and the gate in front of the commit, and leaves how to build the change to the agent.
 
-Green tests are an intermediate state. Code completion does not imply that unperformed deployment, migration or production validation has passed.
+Green tests do not end the job. Nothing is committed until the required checks are met and a code review has passed. Only docs, comments and local renames that leave behavior, interfaces, schemas, configuration and agent instructions unchanged skip that review. A check that could not run counts as unmet.
 
 ## When to reach for it
 
-You invoke `/lain-implement`; the agent does not invoke it automatically. Use it directly for a settled small change inside existing design, or once per ready implementation ticket. Several tickets need separate bounded sessions or worktrees. A consequential unresolved prerequisite is resolved before the affected implementation proceeds.
+You invoke this by typing `/lain-implement`, and the agent won't reach for it on its own.
 
-## Contract, design and evidence
+| Situation | Reach for |
+| --- | --- |
+| A ready ticket, or a settled change inside existing design | `/lain-implement`, once per ticket |
+| A shared interface, data, failure or migration decision is still open | [lain-technical-design](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-technical-design.md) |
+| One concrete behavior to build test-first, without the commit gate | [lain-tdd](https://aihero.dev/skills-tdd) |
 
-The skill pins the starting HEAD, tracked changes and untracked files. Overlapping existing work requires an ownership decision; unrelated user changes remain excluded from the task commit.
+Give several tickets a separate session each, or separate worktrees.
 
-The original issue, spec or decision handoff is authoritative. The reconstructed implementation contract indexes outcomes, invariants, failure semantics and verification; it does not replace the source. Relevant technical constraints add their accepted revisions, evidence and verification duties. Read only the affected subset, not the entire project's history.
+## Boundaries, then a gate
 
-An existing technical assessment may be reused when still applicable. Otherwise [technical design](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-technical-design.md) assesses the scope. Reuse means continue without a ceremonial design note, new interview or standalone spec. Reversible local choices inside authority remain implementation work; a discovered contradiction in a shared contract returns to the source and its owners.
+**Your existing work stays yours.** The skill records the starting commit and any uncommitted files. It asks when they overlap the task, and otherwise keeps them out of both the review and the commit.
 
-Changed behavior has actual Red and Green evidence sized to keep the bounded task inside one [context window](https://www.aihero.dev/ai-coding-dictionary/context-window). Pure wiring skips loading TDD and uses repository typechecking and integration validation without manufacturing tautological tests. Settled local changes group cohesive checks at an existing seam into one low-noise pass. New public seams, conservation invariants, or dense failure contracts lock Red tests from the contract before any production edit, optionally via a fresh-context [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) that sees only the contract and seam signature and returns only test paths, command, and concise failure output. If writing clean tests exposes heavy setup or coupling, the seam is deepened before coding.
+**Some discoveries stop the work.** The agent stops the affected part and reports when:
 
-Preserved behavior has baseline and final results. Inner-loop test runs use silent-on-pass or minimal failure output with verbose logs kept on disk. Locked Red assertions and existing tests cannot be deleted, skipped, filtered with `.only`, or weakened without an authorizing `change` decision in the source contract. Run assigned quality, integration, migration and recovery checks when their gate requires them. Behavior tests cannot establish an unmeasured retrieval-quality or capacity claim. Missing required evidence stays unmet, not silently passed.
+- what the caller should see on failure was never decided
+- the code contradicts the issue or spec
+- a shared constraint or a sibling ticket would have to change
 
-Actual fallback paths need an authorizing source, trigger, caller-visible result and observability. Ordinary contract-required defaults are not fallback entries. Production actions retain their separate authorization requirements.
+It does not get past these with a fallback nobody asked for, or by skipping or weakening a test.
 
-## Review and completion
+**The gate is the review.** [lain-code-review](https://aihero.dev/skills-code-review) sends the change and its original source to one independent [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent). Blockers are fixed, or rejected with evidence, and reviewed again while each pass leaves fewer of them.
 
-[Code review](https://aihero.dev/skills-code-review) sends one independent reviewer the original source, relevant technical evidence and pre-existing worktree exclusions. It covers Standards, Spec and Design; the calling agent verifies the findings. Repair is blocker-driven and progress-bounded. A repeated blocker, contract expansion or exhausted caller budget stops the completion commit.
-
-When independent review is unavailable, it must not become a synthetic PASS. A direct review can substitute only under explicit existing task or project policy; otherwise report the unmet review requirement. An `INCOMPLETE` review must finish its missing reading, checks or verification before committing; permission for direct review does not waive that coverage. No blocker is not the same as a completed review. Distinguish implementation, integration and release readiness in the final report.
+| Review result | Commit? |
+| --- | --- |
+| `PASS` | Yes, once the required checks are met |
+| `FAIL` | No. Repair and review again, or stop and report |
+| `INCOMPLETE` | No. Missing coverage cannot be waived |
+| `NOT INDEPENDENTLY VERIFIED` | Only when you or project policy accept direct review |
 
 ## Common questions
 
-**Does a small change require another interview?**
+**Does a small change need the whole process?**
 
-No. Settled behavior and compatible existing design take the direct path. The guard discovers actual technical gaps; it does not generate paperwork.
+No. A settled change needs no interview, spec or design note first. The narrow set of changes named at the top of this page also skips the independent review.
 
-**Can the agent improve an algorithm while implementing?**
+**Where did the contract table, fallback register and step-by-step build rules go?**
 
-Yes inside accepted tuning, quality and resource boundaries, with the required evidence. A new shared data identity or external data-handling decision is not ordinary tuning.
+They were removed. They cost attention on every run without a demonstrated benefit, and the parts that matter already live in `lain-tdd` and `lain-code-review`. A removed rule comes back when a real failure can be traced to its absence.
 
-**Does it automatically close the issue or deploy?**
+**What happens when a database, container or credential is unavailable?**
 
-No, unless separately authorized. A verified implementation commit is not an implicit permission to mutate production or the tracker lifecycle.
+The agent can continue with the work that does not depend on it. The check that needed it stays unmet, so the ticket is not committed as finished.
+
+**Does it close the issue or deploy?**
+
+No, unless you separately authorize it.
 
 ## It's working if
 
-- Task ownership and the starting worktree are explicit.
-- A passed ticket reference is fetched and its title stated before any edit.
-- Existing design is reused without unnecessary artifacts.
-- Shared constraints use accepted, applicable revisions.
-- Tests and required experiments have actual evidence, with Red tests locked before production edits and no unauthorized test skips or weakened assertions.
-- New shared contradictions are escalated rather than hidden by defaults.
-- Review limitations and unperformed production steps are reported honestly.
-
-- The completion report says what changed and what remains unverified before the command evidence, without weakening the commit gate.
+- The ticket's title is stated before the first edit.
+- Your unrelated uncommitted changes are still there afterwards, and absent from the commit.
+- An undecided failure case comes back to you as a question rather than as a default in the code.
+- The review result appears before the commit does.
+- The final report leads with what changed and what is still unverified.
 
 ## Where it fits
 
-[To-tickets](https://aihero.dev/skills-to-tickets) supplies a fresh-context contract, or a settled request supplies one directly. This skill uses [TDD](https://aihero.dev/skills-tdd) and code review internally. [Ask Matt](https://aihero.dev/skills-ask-matt) chooses the appropriate route.
+`lain-implement` is a chain step: `lain-grill-with-docs → lain-to-spec → lain-to-tickets → lain-implement → lain-code-review`. [lain-to-tickets](https://aihero.dev/skills-to-tickets) supplies a ticket that a fresh session can pick up, or a settled request supplies the work directly. After the last ticket of a larger build, run `lain-code-review` once more over the whole branch, because per-ticket review cannot see how the tickets interact. [lain-ask-matt](https://aihero.dev/skills-ask-matt) maps the complete set.
