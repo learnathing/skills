@@ -2,11 +2,13 @@
 
 `lain-to-tickets` turns ready plans, specs or settled conversations into tracer-bullet vertical implementation slices. Each ticket has a source contract, blocking edges and required evidence. It publishes only the exact validated breakdown approved by the user.
 
+Run it again when implementation shows the plan is wrong. With tickets already in place, it updates the spec and the affected tickets instead of splitting the work afresh.
+
 A published readiness snapshot is not the ticket's permanent execution state. The same artifact can retain its contract while showing what has actually been implemented, checked and left open.
 
 ## When to reach for it
 
-You invoke `/lain-to-tickets`; the agent does not invoke it automatically. Use it when a ready delivery needs several implementation sessions. A small settled change can use [implement](https://aihero.dev/skills-implement) directly. Unresolved shared design or prerequisite evidence belongs in design or a decision map, not a ready implementation ticket.
+You invoke `/lain-to-tickets`; the agent does not invoke it automatically. Use it when a ready delivery needs several implementation sessions, or when existing tickets need to change. A small settled change can use [implement](https://aihero.dev/skills-implement) directly. Unresolved shared design or prerequisite evidence belongs in design or a decision map, not a ready implementation ticket.
 
 ## Ownership and shared constraints
 
@@ -31,11 +33,24 @@ Once implementation starts, Current state appears after the outcome: execution, 
 
 Use native tracker lifecycle state when available, and update its existing summary within authority. Do not create competing states or remote labels as a side effect. A readiness label alone is not enough to claim a ticket or release a dependency.
 
+## When the plan changes mid-build
+
+One session edits the spec, manifest and tickets. Sessions implementing a ticket write only to that ticket and report what they found.
+
+| What came up | What happens |
+| --- | --- |
+| A defect in finished work | The ticket that owns it is reopened on the tracker, not duplicated |
+| A shared constraint is revised | The spec changes first, then every ticket that uses it, finished ones included |
+| A finished ticket depends on a reopened one | It is rechecked, and reopened if affected. The validator cannot detect this case |
+| Work nobody planned | It gets its own delivery ID and ticket, marked as blocking the current milestone or not |
+
+The agent settles internal gaps itself. It asks you once, with the affected tickets listed, when caller-visible behavior, scope or an irreversible choice changes. A new ticket counts as a scope change.
+
 ## Structure, comprehension and integration
 
 A fresh cold reader receives representative ticket shapes and only their declared pointers, then reconstructs the behavior and shared constraints. Missing independent sampling is disclosed. A complete template is not a substitute for understanding.
 
-Prefer an early real integration path and assign later quality, migration or lifecycle checks to the relevant slices. On a constraint revision, reconcile the source, update affected tickets, rerun structural validation and affected cold-reader samples, and preserve unrelated work and concurrent ownership. Current blockers and material limitations update the current section before history is appended.
+Prefer an early real integration path and assign later quality, migration or lifecycle checks to the relevant slices. After a mid-build change the validator runs again on the whole set, with staged copies standing in for a remote tracker's issues. New tickets, and tickets whose contract changed, get a fresh cold-reader check. Current blockers and material limitations update the current section before history is appended.
 
 ## Common questions
 
@@ -45,7 +60,11 @@ No. It verifies the structure of a live record, not whether its evidence support
 
 **Does every new ticket need a progress table?**
 
-No. A new untouched draft needs no invented execution record. After work starts, keep the current state compact; use real evidence links rather than copied logs.
+No. A new untouched draft needs no invented execution record. Once any ticket in the set has started, the session reconciling the plan records that the others have not, because tracking validation reads the whole set. After work starts, keep the current state compact; use real evidence links rather than copied logs.
+
+**Can I just ask the agent to fix the tickets?**
+
+You can, but without `/lain-to-tickets` these rules are not loaded, because the agent does not invoke this skill on its own. The risk is a second ticket for work that already has an owner, or a finished ticket that still describes the old contract.
 
 **Is per-ticket review sufficient?**
 
@@ -59,6 +78,7 @@ Not for multi-ticket delivery. Integrate and check as slices land, then run fina
 - Draft validation still runs on the exact approved artifacts.
 - A developer can distinguish implementation from remaining review or integration work.
 - Source revisions, limitations and superseded decisions stay traceable.
+- After a mid-build change, the spec and the tickets agree, and no delivery ID has two tickets.
 - Each ticket puts the outcome before its machine fields, in one contract.
 
 ## Where it fits

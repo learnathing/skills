@@ -103,6 +103,16 @@ test("lain-implement stays user-invoked and hands off to the skills that own the
   }
 });
 
+test("a plan change goes from the implementer to the user-invoked reconcile step", () => {
+  const tickets = read("skills/engineering/lain-to-tickets/SKILL.md");
+  assert.match(implement, /tell the user to run `\/lain-to-tickets`/);
+  const step = tickets.match(/^### (\d+)\. Reconcile\b/m);
+  assert.ok(step, "Missing reconcile step");
+  const beforeFirstStep = tickets.slice(tickets.indexOf("## Process"), tickets.indexOf("### 1."));
+  assert.match(beforeFirstStep, new RegExp(`already exist[^.]*step ${step[1]}\\b`));
+  assert.match(tickets.slice(step.index), /--phase=tracking/);
+});
+
 test("TDD and review keep low-noise runs, the pre-implementation design signal, and anti-tampering gates", () => {
   const tdd = read("skills/engineering/lain-tdd/SKILL.md");
   const mocking = read("skills/engineering/lain-tdd/mocking.md");

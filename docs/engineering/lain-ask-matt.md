@@ -13,6 +13,7 @@ You invoke `/lain-ask-matt`; the agent does not reach for it automatically.
 | Data, algorithm or other technical risk is unsettled | [Technical design](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-technical-design.md) |
 | Planning itself requires several sessions | [Wayfinder](https://aihero.dev/skills-wayfinder) |
 | Ready work requires several implementation sessions | Spec, tickets, then implementation |
+| Implementation shows the plan is wrong or incomplete | [To tickets](https://aihero.dev/skills-to-tickets) again, to reconcile the existing spec and tickets |
 | Incoming issues or a difficult bug | Triage or diagnosing bugs |
 | A change needs a reviewable PR description | [PR body](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-pr.md), without publication authority |
 | A session exposed repeated friction or mistakes | Optional [retrospective](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-retro.md) |

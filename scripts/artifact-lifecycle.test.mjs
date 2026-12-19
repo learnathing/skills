@@ -54,6 +54,8 @@ test("tracking accepts local live states and completed checkboxes without declar
 test("tracking does not require resetting unchecked criteria", (t) => {
   const result = run(t, ["--phase=tracking"], (tickets) => {
     track(tickets); tickets["01.md"] = tickets["01.md"].replaceAll("- [x]", "- [ ]");
+    // The finished dependent goes unnoticed: lain-to-tickets tells the agent to recheck it.
+    assert.match(tickets["02.md"], /^Blocked by: .*01/m);
   });
   assert.equal(result.status, 0, result.stderr);
 });
@@ -66,6 +68,12 @@ for (const name of ["Execution", "Verification", "As of", "Remaining"]) {
     assert.equal(result.status, 1); assert.match(result.stderr, new RegExp(name));
   });
 }
+test("a started set needs current state in its untouched tickets too", (t) => {
+  const result = run(t, ["--phase=tracking"], (tickets) => {
+    const untouched = tickets["02.md"]; track(tickets); tickets["02.md"] = untouched;
+  });
+  assert.equal(result.status, 1); assert.match(result.stderr, /02\.md: tracking requires one Current state section/);
+});
 test("tracking rejects an empty current field rather than consuming the next line", (t) => {
   const result = run(t, ["--phase=tracking"], (tickets) => { track(tickets); tickets["01.md"] = tickets["01.md"].replace(/^Execution:.*$/m, "Execution:"); });
   assert.equal(result.status, 1); assert.match(result.stderr, /non-empty Execution/);

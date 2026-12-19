@@ -24,9 +24,9 @@ Give several tickets a separate session each, or separate worktrees.
 
 - what the caller should see on failure was never decided
 - the code contradicts the issue or spec
-- a shared constraint or a sibling ticket would have to change
+- the plan would have to change: a shared constraint, a sibling ticket, or work no ticket covers
 
-It does not get past these with a fallback nobody asked for, or by skipping or weakening a test.
+It does not get past these with a fallback nobody asked for, or by skipping or weakening a test. When the work came from tickets, it records the finding in its own ticket, leaves the spec and the other tickets alone, and asks you to run [lain-to-tickets](https://aihero.dev/skills-to-tickets) to reconcile the plan.
 
 **The gate is the review.** [lain-code-review](https://aihero.dev/skills-code-review) sends the change and its original source to one independent [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent). Blockers are fixed, or rejected with evidence, and reviewed again while each pass leaves fewer of them.
 
