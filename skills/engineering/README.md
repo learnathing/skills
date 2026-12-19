@@ -13,7 +13,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[lain-setup-matt-pocock-skills](./lain-setup-matt-pocock-skills/SKILL.md)**: Configure tracker, labels and domain docs; optionally preserve useful existing engineering policy.
 - **[lain-to-spec](./lain-to-spec/SKILL.md)**: Synthesize accepted decisions into a traceable spec, without inventing a missing solution.
 - **[lain-to-tickets](./lain-to-tickets/SKILL.md)**: Produce validated vertical tickets with blocking edges and optional shared-constraint verification duties.
-- **[lain-implement](./lain-implement/SKILL.md)**: Build one bounded contract with relevant technical sources, TDD evidence and review.
+- **[lain-implement](./lain-implement/SKILL.md)**: Build one bounded issue or settled request, test-first where behaviour changes, and commit only after the required checks and review pass.
 - **[lain-wayfinder](./lain-wayfinder/SKILL.md)**: Resolve a large decision map and hand off independently ready capabilities while other scopes remain in exploration.
 - **[lain-retro](./lain-retro/SKILL.md)**: Propose evidence-backed environment improvements, with deterministic checks for mechanical mistakes and no automatic edits.
 - **[lain-resolving-merge-conflicts](./lain-resolving-merge-conflicts/SKILL.md)**: Resolve merge or rebase conflicts by source intent while preserving unrelated work.

@@ -38,15 +38,15 @@ test("incomplete coverage reaches the implementer's commit gate", () => {
   assert.match(review, /\*\*PASS\*\*: applicable review coverage and required independent review are complete, with no verified blocker/);
   assert.match(review, /\*\*INCOMPLETE\*\*: required sources, checks, or finding verification remain unfinished/);
   assert.match(review, /Report every applicable non-pass state/);
-  assert.match(implement, /If review reports `INCOMPLETE`,[\s\S]*?do not commit/);
-  assert.match(implement, /Permission to use direct review does not waive incomplete coverage/);
-  assert.match(implement, /all applicable coverage is complete/);
-  assert.match(implement, /review gate is complete with no unresolved blocker/);
+  const commitGate = implement.split("\n").find((line) => line.includes("`PASS`"));
+  assert.ok(commitGate, "Missing commit gate");
+  assert.match(commitGate, /\bcommit/i);
+  assert.match(commitGate, /`INCOMPLETE`[^.;]*\bnot\b/);
 });
 
 test("missing independent review retains the explicit exception boundary", () => {
   assert.match(review, /report `NOT INDEPENDENTLY VERIFIED` rather than PASS/);
-  assert.match(implement, /Proceed only when explicit task or project policy accepts direct review for this scope/);
+  assert.match(implement, /`NOT INDEPENDENTLY VERIFIED`[^.;]*\bonly\b[^.;]*\bpolicy\b/);
   assert.match(review, /Multiple lenses from the same reviewer are not independent corroboration/);
 });
 
@@ -62,7 +62,7 @@ test("context recovery preserves source authority without an invented capacity g
 test("repair verification still covers unchanged task hunks", () => {
   assert.match(review, /first report each previous finding as `resolved`, `unresolved`, or `rejected with supporting evidence`/);
   assert.match(review, /full blocker-only scan of the current target, including unchanged task hunks/);
-  assert.match(implement, /Verification is limited to prior dispositions and a full blocker-only scan of the target/);
+  assert.match(implement, /verification mode[^.]*\bprior report\b/);
   assert.match(review, /Do not turn advisories into blockers by accumulation/);
 });
 
@@ -90,7 +90,20 @@ test("docs and indexes describe the same review default and coverage gap", () =>
   }
 });
 
-test("verification hardening preserves context budget, pre-implementation design signal, and anti-tampering gates", () => {
+// Invocation and hand-off interface only. Process wording belongs to the called skills.
+test("lain-implement stays user-invoked and hands off to the skills that own the detail", () => {
+  assert.match(implement, /^disable-model-invocation: true$/m);
+  assert.match(read("skills/engineering/lain-implement/agents/openai.yaml"), /allow_implicit_invocation:\s*false/);
+  for (const skill of ["lain-tdd", "lain-code-review"]) {
+    assert.ok(implement.includes(`Skill tool with "${skill}"`), `Missing call to ${skill}`);
+  }
+  const reviewCall = implement.split("\n").find((line) => line.includes('"lain-code-review"'));
+  for (const input of ["fixed point", "authoritative source", "pre-existing"]) {
+    assert.ok(reviewCall.includes(input), `Review call omits ${input}`);
+  }
+});
+
+test("TDD and review keep low-noise runs, the pre-implementation design signal, and anti-tampering gates", () => {
   const tdd = read("skills/engineering/lain-tdd/SKILL.md");
   const mocking = read("skills/engineering/lain-tdd/mocking.md");
   const rubrics = read("skills/engineering/lain-code-review/review-rubrics.md");
@@ -102,12 +115,6 @@ test("verification hardening preserves context budget, pre-implementation design
   assert.match(tdd, /never mock internal collaborators or owned persistence/);
   assert.doesNotMatch(mocking, /Databases \(sometimes/);
   assert.match(mocking, /Owned persistence/);
-  assert.match(implement, /inside one session context window/);
-  assert.match(implement, /Do not load `lain-tdd` or manufacture tautological tests/);
-  assert.doesNotMatch(implement, /split at a clean slice boundary/);
-  assert.match(implement, /fresh-context test-authoring subagent/);
-  assert.match(implement, /returning only test paths, command, and the concise Red failure summary/);
-  assert.match(implement, /unauthorized test weakening, skip, or filter as an unresolved contract conflict/);
   assert.match(rubrics, /Verification integrity/);
   assert.match(rubrics, /unauthorized test deletion, skip\/only filtering, or assertion weakening used to reach green, is a blocker/);
   assert.match(engineeringPolicy, /silent on pass or minimal failure reporters/);
