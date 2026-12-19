@@ -10,7 +10,7 @@ import { validateTechnicalConstraints } from "../skills/engineering/lain-to-tick
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 const skillRoot = "skills/engineering/lain-technical-design";
-const changedSkills = ["lain-ask-matt", "lain-grill-with-docs", "lain-to-spec", "lain-to-tickets", "lain-implement", "lain-prototype", "lain-wayfinder", "lain-code-review", "lain-setup-matt-pocock-skills", "lain-technical-design"];
+const changedSkills = ["lain-ask-matt", "lain-grill-with-docs", "lain-to-spec", "lain-to-tickets", "lain-implement", "lain-tdd", "lain-prototype", "lain-wayfinder", "lain-code-review", "lain-setup-matt-pocock-skills", "lain-technical-design"];
 const headings = ["What it does", "When to reach for it", "Common questions", "It's working if", "Where it fits"];
 
 try {

@@ -89,3 +89,22 @@ test("docs and indexes describe the same review default and coverage gap", () =>
     assert.ok(!text.includes("\u2014"));
   }
 });
+
+test("verification hardening preserves context budget, pre-implementation design signal, and anti-tampering gates", () => {
+  const tdd = read("skills/engineering/lain-tdd/SKILL.md");
+  const mocking = read("skills/engineering/lain-tdd/mocking.md");
+  const rubrics = read("skills/engineering/lain-code-review/review-rubrics.md");
+  const engineeringPolicy = read("skills/engineering/lain-setup-matt-pocock-skills/engineering.md");
+  assert.match(tdd, /Pure wiring exemption/);
+  assert.match(tdd, /pre-implementation design signal/);
+  assert.match(tdd, /Group cohesive scenarios at one settled seam into a single Red/);
+  assert.match(tdd, /silent on pass or minimal reporter/);
+  assert.doesNotMatch(mocking, /Databases \(sometimes/);
+  assert.match(mocking, /Owned persistence/);
+  assert.match(implement, /fresh-context test-authoring subagent/);
+  assert.match(implement, /return only test paths, command, and the concise Red failure summary/);
+  assert.match(implement, /unauthorized test weakening, skip, or filter as an unresolved contract conflict/);
+  assert.match(rubrics, /Verification integrity/);
+  assert.match(rubrics, /unauthorized test deletion, skip\/only filtering, or assertion weakening used to reach green, is a blocker/);
+  assert.match(engineeringPolicy, /silent on pass or minimal failure reporters/);
+});

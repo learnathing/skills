@@ -75,3 +75,23 @@ test("calculateTotal sums line items", () => {
   expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
 });
 ```
+
+**Convenient-example tests**: Picking only inputs that divide evenly or stay on the happy path, so formula defects survive at 100% line coverage.
+
+```typescript
+// BAD: Evenly divisible inputs miss remainder loss and zero-weight division
+test("splitRefund divides amount by weight", () => {
+  expect(splitRefund(100, [1, 1])).toEqual([50, 50]);
+});
+
+// GOOD: Exercises remainder conservation, zero weight, and invalid totals
+test.each([
+  { paid: 100, weights: [1, 1], expected: [50, 50] },
+  { paid: 100, weights: [1, 1, 1], expected: [34, 33, 33] },
+  { paid: 100, weights: [0, 1, 1], expected: [0, 50, 50] },
+])("splitRefund preserves total cents for $weights", ({ paid, weights, expected }) => {
+  const shares = splitRefund(paid, weights);
+  expect(shares).toEqual(expected);
+  expect(shares.reduce((a, b) => a + b, 0)).toBe(paid);
+});
+```

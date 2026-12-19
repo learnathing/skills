@@ -29,7 +29,7 @@ Read the existing repository before proposing configuration:
 - `docs/agents/` and `.scratch/` for existing tracker or domain conventions.
 - Whether `lain-triage` is installed, which determines whether label configuration is needed.
 - Evidence of several domain contexts, such as an existing context map or independently named domains. Workspace/package layout can be a clue, not proof that each package is a bounded context.
-- Existing design/experiment documents, actual build and verification commands, and project authority rules. Preserve a current `docs/agents/engineering.md`; its absence is not a blocker.
+- Existing design/experiment documents, actual build and verification commands (including any low-noise/silent agent test wrappers, architecture linters, or test-tampering hooks), and project authority rules. Preserve a current `docs/agents/engineering.md`; its absence is not a blocker.
 
 ### 2. Present findings and ask
 

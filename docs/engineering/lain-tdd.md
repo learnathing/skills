@@ -1,6 +1,6 @@
 ## What it does
 
-`lain-tdd` builds behaviour through observable red and green states at agreed public seams, followed by refactoring when a slice reveals a concrete structural improvement. Each real transition carries command evidence, so the process does not depend on the model saying it followed TDD.
+`lain-tdd` proves behaviour through an observable Red and Green transition from an independent oracle at agreed public seams, followed by refactoring when code reveals a concrete structural improvement. It drops performative micro-step loops and verbose runner dumps so test runs do not crowd the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window).
 
 The tests describe behaviour through interfaces and survive internal refactoring. The skill is a model-invoked reference that [lain-implement](https://aihero.dev/skills-implement) drives, and it can also be invoked directly.
 
@@ -24,17 +24,19 @@ The source spec or issue should name the seams. When it does not, `lain-tdd` use
 
 | State | Completion evidence |
 | --- | --- |
-| Red | One focused command fails because the requested behaviour is missing |
-| Green | The same command passes after the smallest implementation for that behaviour |
+| Red | Cohesive behaviour checks written from the contract before production edits fail for the expected missing behaviour under a low-noise focused command |
+| Green | The same command passes without weakening assertions |
 | Refactor | A concrete structural improvement revealed by the slice is made without changing behaviour, and the same command still passes |
 
-One complete cycle finishes before the next test begins. When the slice reveals no concrete structural change, Green is the final focused result and no extra artifact or command run is required. General readability and rule ownership are checked once by the final Design review.
+Cohesive scenarios sharing one settled seam run in one Red and Green pass rather than 15 single-assertion micro-cycles that burn context tokens without improving defect detection. Split slices only when an earlier slice resolves an interface or dependency uncertainty for the next, or when crossing distinct seams. When a slice reveals no concrete structural change, Green is the final focused result. General readability and rule ownership are checked once by the final Design review.
+
+Awkward test setup is treated as a pre-implementation design signal rather than boilerplate to generate. When testing pure rules would require internal mocks or full I/O scaffolding, separate deterministic decisions into an in-process functional core (exercised with data tables or property checks for conservation, round-trip, or dense rule invariants) and verify the thin imperative shell against real persistence or boundary fixtures.
 
 A compile failure can be valid Red evidence when the slice intentionally introduces a compile-time contract and the diagnostic is the expected one. Setup errors and unrelated compilation failures do not count.
 
 Preservation scenarios use a different proof: the focused check is green before the related change and remains green afterwards. Deliberately breaking compatible behaviour to manufacture Red evidence would make the metric less truthful, not more rigorous.
 
-The retained test must observe the agreed seam, use an independent expected result, and avoid mocks of internal modules. Mocks belong at true external boundaries such as payment providers, clocks, or randomness.
+The retained test must observe the agreed seam, use an independent expected result, and avoid mocks of internal modules or owned databases when real local test fixtures exist. Mocks belong at true external third-party boundaries, clocks, or randomness.
 
 ## Common questions
 
@@ -44,7 +46,11 @@ Only when code changes after Green. A real refactor needs a post-refactor passin
 
 **What if the agent writes implementation before the test?**
 
-The cycle has no red evidence and is incomplete. A test that never failed for the expected reason does not prove it can detect the missing behaviour.
+The cycle has no independent red evidence and is incomplete. Deriving tests from newly written code anchors assertions to actual defects instead of the contract.
+
+**Does every small change need 10 separate Red-Green cycles?**
+
+No. Cohesive scenarios at one settled seam run in one Red and Green pass with a silent-on-pass or minimal failure reporter, keeping runner noise out of the conversation. Pure wiring with no independent behaviour uses repository typechecking and integration checks directly.
 
 **Should the first test be browser or end-to-end?**
 
@@ -62,8 +68,8 @@ No. The source issue must carry its spec trace, exclusions, and relevant pointer
 - Red fails for the expected missing behaviour, not a compile or setup error.
 - Tests describe caller capabilities and survive internal renames.
 - A reported refactor names a concrete structural change and its final passing result.
-- Mocks appear only at external boundaries.
-
+- Mocks appear only at true external boundaries, and any unavoidable stub for owned persistence records what real SQL or constraint checks remain uncovered.
+- Heavy test setup triggers separating pure rules from I/O before implementation rather than piling up mock scaffolding or test-only shallow wrappers.
 - Cycle evidence starts from the tested behavior and keeps actual Red/Green results distinct from preservation checks.
 
 ## Where it fits

@@ -21,6 +21,7 @@ Inspect the changed module, its immediate callers, and its immediate dependencie
 - **Failure contract**: every new path that substitutes for missing, invalid, or failed required behaviour has a source decision, caller-visible semantics, and observability. Ordinary initial values and contract-required defaults are not fallbacks.
 - **Evidence-backed abstraction**: an abstraction serves current variation or callers. Imagined future reuse is not evidence.
 - **Test stability**: tests observe behaviour through agreed seams and can survive an internal refactor.
+- **Verification integrity**: changed or added tests verify independent expected outcomes (including applicable zero, remainder, boundary, and declared failure cases for source invariants) without unauthorized skips, `.only` filters, weakened assertions, or mocked owned persistence where real repository fixtures exist.
 - **Change amplification**: the change does not spread one decision across unrelated modules when one owner could contain it.
 
 Apply these additional checks only where the change touches the corresponding risk:
@@ -31,4 +32,4 @@ Apply these additional checks only where the change touches the corresponding ri
 
 Missing evidence is a blocker only when an accepted source requires it for the current gate. Do not impose an unsolicited quality threshold, new architecture document, or production action on a small change.
 
-An unsafe or untraceable failure behaviour is a blocker. Duplicated ownership is a blocker only when the target already produces inconsistent behaviour or the changed contract has a concrete correctness risk; otherwise it is advisory. Other design findings are advisory unless their impact demonstrates a contract or correctness failure.
+An unsafe or untraceable failure behaviour, or unauthorized test deletion, skip/only filtering, or assertion weakening used to reach green, is a blocker. Duplicated ownership is a blocker only when the target already produces inconsistent behaviour or the changed contract has a concrete correctness risk; otherwise it is advisory. Other design findings are advisory unless their impact demonstrates a contract or correctness failure.

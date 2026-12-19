@@ -12,7 +12,7 @@ Type `/lain-code-review`, or the [agent](https://www.aihero.dev/ai-coding-dictio
 | --- | --- |
 | Standards | Does the change obey applicable documented repository rules? |
 | Spec | Does it satisfy the originating behavior and binding constraints without omissions? |
-| Design | Are responsibilities local, failures explicit, interfaces useful and shared contracts coherent? |
+| Design | Are responsibilities local, failures explicit, interfaces useful, verification assertions intact, and shared contracts coherent? |
 
 The fixed point must resolve and the target must contain reviewable changes. The original issue or spec is authoritative; the reconstructed implementation contract is only a coverage index. A missing source is disclosed rather than invented.
 
@@ -66,7 +66,7 @@ No. It inspects evidence and reports missing obligations. Design and implementat
 - Missing measurement, unfinished checks and missing independence are disclosed accurately.
 - Blockers, advisories and future release obligations remain distinct.
 
-- Finding titles name affected behavior, with concrete impact and evidence; every required review axis and non-pass state remains visible.
+- Finding titles name affected behavior, with concrete impact and evidence; unauthorized test skips or weakened assertions surface as blockers, and every required review axis and non-pass state remains visible.
 
 ## Where it fits
 
