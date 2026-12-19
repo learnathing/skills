@@ -12,7 +12,7 @@ Record who may accept product semantics, data-handling/security changes, externa
 
 ## Verification
 
-Record actual repository commands and environments for behavior tests, integration, quality evaluation, capacity, migration and recovery where relevant. Distinguish required checks from diagnostics. Thresholds come from accepted requirements, not this template. Do not record an unrun command as passing.
+Record actual repository commands and environments for behavior tests, integration, quality evaluation, capacity, migration and recovery where relevant. Distinguish context-frugal inner-loop commands (silent on pass or minimal failure reporters, with full logs written to disk on failure to avoid context bloat and CLI truncation) from full validation gates (real database/container or browser checks, actionable architecture linters, and deterministic hooks or diff guards against skipped or weakened tests, since prompt rules alone do not prevent test tampering). Distinguish required checks from diagnostics. Thresholds come from accepted requirements, not this template. Do not record an unrun command as passing.
 
 ## Delivery and change
 

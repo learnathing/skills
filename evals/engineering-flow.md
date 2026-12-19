@@ -42,7 +42,7 @@ Evaluate the full workflow first. For retirement or attribution, change one skil
 | lain-grill-with-docs | Decision-bearing unknowns left implicit; codebase-answerable questions asked of the user; handoff fields present and source-consistent |
 | lain-to-spec | Required-decision traceability; unsupported behaviours; invariant-to-scenario coverage; scenario-to-verification coverage; implicit caller-visible failures |
 | lain-to-tickets | Source-ID coverage; duplicate or missing ownership; cycles in blocking edges; cold-reader questions required before implementation |
-| implement | Acceptance tests; change-scenario cycles and preservation evidence with real command results; unauthorised fallback count; required fallback coverage; unresolved blockers; unrelated diff |
+| implement | Acceptance tests; pre-implementation Red lock-in and preservation evidence with context-frugal command results; unauthorized test-tampering or fallback count; required fallback coverage; unresolved blockers; unrelated diff |
 | lain-code-review | Seeded finding recall by severity; false-positive rate; citation accuracy; blocker/advisory calibration |
 | Resulting code | Acceptance pass rate; blind comprehension accuracy; time to locate each business rule; follow-up change amplification; behaviour tests surviving an internal refactor |
 

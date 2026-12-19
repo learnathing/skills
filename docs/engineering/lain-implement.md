@@ -16,7 +16,9 @@ The original issue, spec or decision handoff is authoritative. The reconstructed
 
 An existing technical assessment may be reused when still applicable. Otherwise [technical design](https://github.com/learnathing/skills/blob/main/docs/engineering/lain-technical-design.md) assesses the scope. Reuse means continue without a ceremonial design note, new interview or standalone spec. Reversible local choices inside authority remain implementation work; a discovered contradiction in a shared contract returns to the source and its owners.
 
-Changed behavior has actual Red and Green evidence. Preserved behavior has baseline and final results. Run assigned quality, integration, migration and recovery checks when their gate requires them. Behavior tests cannot establish an unmeasured retrieval-quality or capacity claim. Missing required evidence stays unmet, not silently passed.
+Changed behavior has actual Red and Green evidence sized to risk and [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) budget. Pure wiring uses repository typechecking and integration validation without manufacturing tautological tests. Settled local changes group cohesive checks at an existing seam into one low-noise pass. New public seams, conservation invariants, or dense failure contracts lock Red tests from the contract before any production edit, optionally via a fresh-context [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) that sees only the contract and seam signature and returns only test paths, command, and concise failure output. If writing clean tests exposes heavy setup or coupling, the seam is deepened before coding.
+
+Preserved behavior has baseline and final results. Inner-loop test runs use silent-on-pass or minimal failure output with verbose logs kept on disk. Locked Red assertions and existing tests cannot be deleted, skipped, filtered with `.only`, or weakened without an authorizing `change` decision in the source contract. Run assigned quality, integration, migration and recovery checks when their gate requires them. Behavior tests cannot establish an unmeasured retrieval-quality or capacity claim. Missing required evidence stays unmet, not silently passed.
 
 Actual fallback paths need an authorizing source, trigger, caller-visible result and observability. Ordinary contract-required defaults are not fallback entries. Production actions retain their separate authorization requirements.
 
@@ -46,7 +48,7 @@ No, unless separately authorized. A verified implementation commit is not an imp
 - A passed ticket reference is fetched and its title stated before any edit.
 - Existing design is reused without unnecessary artifacts.
 - Shared constraints use accepted, applicable revisions.
-- Tests and required experiments have actual evidence.
+- Tests and required experiments have actual evidence, with Red tests locked before production edits and no unauthorized test skips or weakened assertions.
 - New shared contradictions are escalated rather than hidden by defaults.
 - Review limitations and unperformed production steps are reported honestly.
 

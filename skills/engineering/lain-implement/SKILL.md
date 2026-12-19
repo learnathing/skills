@@ -45,7 +45,15 @@ If the codebase contradicts the contract in a way that changes behaviour, an inv
 
 ## 4. Build vertical slices
 
-Call the Skill tool with "lain-tdd". Complete one red → green slice at a time through the agreed seam, refactoring when a slice reveals a concrete structural improvement. Run focused typechecking and tests throughout, then the repository's relevant full validation before review. Execute assigned integration, algorithm-quality, capacity, migration or recovery checks when required by this scope. Behavior tests do not substitute for empirical quality evidence. Missing required data or tooling is an unmet verification obligation, not a passing result. Production actions still require separate authority.
+Call the Skill tool with "lain-tdd". Match verification overhead to risk and remaining context capacity:
+
+- **Pure wiring or configuration** with no independent observable behaviour uses repository typechecking and existing integration checks without manufacturing tautological tests.
+- **Settled local change at an existing seam** stays in the current context and groups cohesive scenarios at that seam into one focused Red → Green pass rather than burning context on performative micro-steps.
+- **New public seam, conservation/algebraic invariant, or dense branch/failure contract**: lock Red tests from the contract before editing production code. When subagents are available and confirmation bias or context budget warrants isolation, dispatch one fresh-context test-authoring subagent given only the rehydrated contract, target seam signatures, and focused test command (no implementation plan and no edits to production files); have it return only test paths, command, and the concise Red failure summary. If writing clean tests from the signature alone requires heavy internal mocking or exposes a missing decision, deepen the seam (separating pure rules from I/O) or resolve the contract gap while production edits are still zero.
+
+Keep inner-loop test runs context-frugal (silent on pass or minimal failure reporters, redirecting verbose logs to disk and reading only failing sections so stdout neither crowds the context window nor silently truncates). Run focused typechecking and tests during slices, then run the repository's relevant full validation (including any configured architecture linter or test-integrity guard) before review. If remaining context cannot safely hold implementation, validation, and review coordination, offload noisy failure diagnosis to a fresh subagent or split at a clean slice boundary without losing source anchors. Execute assigned integration, algorithm-quality, capacity, migration or recovery checks when required by this scope. Behavior tests do not substitute for empirical quality evidence. Missing required data or tooling is an unmet verification obligation, not a passing result. Production actions still require separate authority.
+
+Treat locked Red tests and existing preservation tests as contract constraints during implementation. Before review, inspect the diff in existing and newly locked test files. Deleting a test, adding `skip`, `todo`, `xfail`, `.only`, or `|| true`, or weakening an assertion or threshold requires an authorizing `change` decision in the source contract. Record any authorized test relaxation with its source decision; treat an unauthorized test weakening, skip, or filter as an unresolved contract conflict and stop rather than modifying tests to force a green exit code.
 
 Before review, inspect the diff for every path added by the change that substitutes for missing, invalid, or failed required behaviour: a fallback default, retry, caught exception, compatibility path, or degraded result. Ordinary initial values and defaults already required by the contract are not fallbacks. Record an entry only when such a path exists:
 
@@ -72,6 +80,6 @@ Continue targeted repair and blocker-only verification while each pass resolves 
 
 ## 6. Commit
 
-Commit only the task's changes after validation passes, every actual fallback entry is authorised, and the review gate is complete with no unresolved blocker.
+Commit only the task's changes after validation passes, every actual fallback entry or test-contract relaxation is authorised, and the review gate is complete with no unresolved blocker.
 
 Report the commit, validation evidence, actual fallback entries if any, and finding dispositions. Distinguish code completion from integration and release readiness; report remaining release obligations without claiming they ran.

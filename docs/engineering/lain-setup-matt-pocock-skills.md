@@ -19,7 +19,7 @@ Setup reads repository instructions, remotes, existing documents and actual comm
 | `docs/agents/triage-labels.md` | Triage skill is installed and configured |
 | `docs/agents/engineering.md` | Useful sourced engineering policy needs recording |
 
-Optional engineering policy records known sources, verification commands and authority. Missing settings are not permission for private-data transfer, paid resources or production changes. Do not generate empty registers or guess budgets. Reuse the existing domain layout; package boundaries alone do not prove domain boundaries. `CONTEXT.md` remains vocabulary, not an architecture notebook.
+Optional engineering policy records known sources, verification commands and authority, distinguishing silent/minimal inner-loop test wrappers from full container, browser, architecture-linter, and deterministic test-tampering gates. Missing settings are not permission for private-data transfer, paid resources or production changes. Do not generate empty registers or guess budgets. Reuse the existing domain layout; package boundaries alone do not prove domain boundaries. `CONTEXT.md` remains vocabulary, not an architecture notebook.
 
 ## Readable local tracking
 

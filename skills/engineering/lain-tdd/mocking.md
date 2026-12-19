@@ -1,17 +1,19 @@
 # When to Mock
 
-Mock at **system boundaries** only:
+Mock at **true external boundaries** only:
 
-- External APIs (payment, email, etc.)
-- Databases (sometimes - prefer test DB)
+- Third-party APIs (payment, email, external SaaS)
 - Time/randomness
-- File system (sometimes)
+- External file systems or OS facilities you cannot isolate locally
 
 Don't mock:
 
 - Your own classes/modules
 - Internal collaborators
-- Anything you control
+- Owned persistence (your database, migrations, cache, or queue) when the repository provides a local test instance, container fixture, or in-process engine
+- Anything else you control
+
+If no real persistence fixture exists and a stub or in-memory double is unavoidable, record what that seam misses (SQL dialect, schema migrations, unique/foreign-key constraints, serialization) in the cycle evidence instead of treating it as persistence proof.
 
 ## Designing for Mockability
 
