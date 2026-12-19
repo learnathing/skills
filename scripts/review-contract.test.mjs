@@ -98,11 +98,15 @@ test("verification hardening preserves context budget, pre-implementation design
   assert.match(tdd, /Pure wiring exemption/);
   assert.match(tdd, /pre-implementation design signal/);
   assert.match(tdd, /Group cohesive scenarios at one settled seam into a single Red/);
-  assert.match(tdd, /silent on pass or minimal reporter/);
+  assert.match(tdd, /silent-on-pass or minimal failure output/);
+  assert.match(tdd, /never mock internal collaborators or owned persistence/);
   assert.doesNotMatch(mocking, /Databases \(sometimes/);
   assert.match(mocking, /Owned persistence/);
+  assert.match(implement, /inside one session context window/);
+  assert.match(implement, /Do not load `lain-tdd` or manufacture tautological tests/);
+  assert.doesNotMatch(implement, /split at a clean slice boundary/);
   assert.match(implement, /fresh-context test-authoring subagent/);
-  assert.match(implement, /return only test paths, command, and the concise Red failure summary/);
+  assert.match(implement, /returning only test paths, command, and the concise Red failure summary/);
   assert.match(implement, /unauthorized test weakening, skip, or filter as an unresolved contract conflict/);
   assert.match(rubrics, /Verification integrity/);
   assert.match(rubrics, /unauthorized test deletion, skip\/only filtering, or assertion weakening used to reach green, is a blocker/);
