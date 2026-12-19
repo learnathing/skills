@@ -32,7 +32,7 @@ Technical risk decides design depth; session count decides coordination. Routing
 
    Use `/lain-handoff` only when actually moving to a new directory, harness, colleague or side session. An experiment in the same workspace does not require a ceremonial context switch. Return validated decisions to the authoritative source before treating the scope as buildable.
 3. **Is this a multi-session build, and is the current scope ready?**
-   - **Yes** → **`/lain-to-spec`**, then **`/lain-to-tickets`**, then a fresh **`/lain-implement`** session for each unblocked ticket. Run relevant integration checks as slices land, then one branch-level `/lain-code-review` from a fresh session after all tickets finish.
+   - **Yes** → **`/lain-to-spec`**, then **`/lain-to-tickets`**, then a fresh **`/lain-implement`** session for each unblocked ticket. Run relevant integration checks as slices land, then one branch-level `/lain-code-review` from a fresh session after all tickets finish. When implementation shows that the plan is wrong or incomplete, run `/lain-to-tickets` again: it reconciles the spec and existing tickets instead of splitting the work afresh.
    - **No, it is ready and bounded** → **`/lain-implement`** in the current session.
    - **Not ready** → resolve only the blocking source decision or evidence gap; session capacity is not evidence of technical readiness.
 

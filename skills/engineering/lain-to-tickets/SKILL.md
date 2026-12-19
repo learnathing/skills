@@ -14,6 +14,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 ## Process
 
+If implementation tickets for this scope already exist, go to step 6.
+
 ### 1. Gather context
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
@@ -80,8 +82,6 @@ Publish the approved tickets. **How** depends on the tracker `/lain-setup-matt-p
 
 Publish the validated staged artifacts. Map provisional identifiers to final tracker identifiers, update only `Ticket` and `Blocked by`, and rerun the validator on the final staged bodies before sending them to the tracker. Encode the same edges as native relationships where supported.
 
-If a shared decision changes, identify affected scenarios and tickets, reconcile the source and authority, then rerun validation and affected cold-reader samples before republishing changed work. Preserve unaffected scopes and other sessions' ownership. A wording-only edit outside a constraint does not invalidate its revision.
-
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
 Do NOT close or modify any parent issue.
@@ -89,3 +89,14 @@ Do NOT close or modify any parent issue.
 Specific paths may appear only as non-normative discovery anchors. Behaviour, interfaces, and acceptance criteria must remain meaningful if those paths move. If a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline the decision-rich part and identify its source.
 
 For work split across more than one implementation issue, tell the user to run one final `lain-code-review` against the branch point after the frontier is complete. Per-issue review catches local defects; branch-level review catches interactions and vocabulary drift across independently implemented slices.
+
+### 6. Reconcile a plan in progress
+
+Use this when updating existing tickets for a defect, a changed decision or unplanned work. One session edits the spec, manifest and tickets; implementers write only their own ticket. Settle internal gaps yourself. Ask the user once, listing the affected tickets, when caller-visible behaviour, scope or an irreversible choice changes.
+
+- Update the source first, then the affected tickets. Leave the rest alone, and do not overwrite a ticket another session is working on.
+- Reopen the owning ticket for a defect or a revised constraint, even if it was finished: set its live status back to open, untick the criteria that no longer hold and say why in `Current state`. The validator rejects a second ticket for an owned ID and a finished ticket on an old revision.
+- Recheck finished tickets that depend on a reopened one, and reopen those it affects. The validator does not catch them.
+- Give new work its own delivery ID and ticket, drafted with the slice rules and template from steps 3 and 4, and say whether it blocks the current milestone. New work is a scope change.
+
+Run the cold-reader check on new tickets and on any ticket whose contract changed. Before saving or publishing, run the validator on the whole set, using staged copies for a remote tracker. Use its default mode until work starts. After that, add a `Current state` section to any ticket that lacks one, which is not a contract change, and use `--phase=tracking`.
