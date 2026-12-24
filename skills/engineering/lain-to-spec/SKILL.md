@@ -76,7 +76,7 @@ Organize by reader question or capability. Explain the governing behavior before
 
 <For a multi-step example, put each action next to its expected result. Keep one stable scenario ID when the steps jointly verify one outcome; do not split or renumber accepted scenarios for layout alone.>
 
-Use the smallest complete set of happy-path, boundary, and failure scenarios that exercises every invariant. Do not add hypothetical behaviour that was never decided. A state or sequence diagram is optional when it answers the same question more clearly; use the writing reference's visual guidance, name its source revision and retain the text equivalent and error branches.
+Use the smallest complete set of happy-path, boundary, and failure scenarios that exercises every invariant. Do not add hypothetical behaviour that was never decided. Add a fenced `mermaid` diagram only when branching state transitions, call order across systems or data flow between modules would be hard to follow in text or a table. Name the source revision it shows, include the error and degradation branches, and keep the full text equivalent beside it.
 
 ## Out of Scope
 

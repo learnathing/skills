@@ -10,7 +10,7 @@ You invoke `/lain-to-spec`; the agent does not invoke it automatically. Use it w
 
 ## Behavior and traceability
 
-Group scenarios by reader question or capability. Explain the rule and important exceptions, then place examples beside it. Compact condition/result tables work for choices; operation/result pairs work for multi-step cases. IDs remain stable even when the same case is laid out differently. A diagram is optional, must refer to the same revision and retain an equivalent explanation including failure paths.
+Group scenarios by reader question or capability. Explain the rule and important exceptions, then place examples beside it. Compact condition/result tables work for choices; operation/result pairs work for multi-step cases. IDs remain stable even when the same case is laid out differently. A diagram appears only where branching states, call order across systems or data flow between modules would be hard to follow in text or a table. It names the revision it shows, includes the failure paths and keeps an equivalent explanation beside it.
 
 Every binding claim has a source ID. Invariants have exercising scenarios; scenarios have an observation seam and required evidence. Change scenarios describe newly passing behavior, while preservation scenarios retain an already-passing baseline. The Delivery Manifest retains the exact definitions that downstream tickets own, after the main reading path.
 

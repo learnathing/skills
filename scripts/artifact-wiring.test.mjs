@@ -33,7 +33,7 @@ for (const [bucket, name] of producers) {
     const files = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(md|ya?ml)$/.test(f));
     for (const file of files) {
       const text = fs.readFileSync(path.join(dir, file), "utf8");
-      assert.doesNotMatch(text, /artifact[ -]mode|HUMAN-ARTIFACTS|LIVING-ARTIFACTS|VISUALS\.md/i, `${name}/${file}`);
+      assert.doesNotMatch(text, /artifact[ -]mode|HUMAN-ARTIFACTS|LIVING-ARTIFACTS|VISUALS\.md|writing reference/i, `${name}/${file}`);
       assert.ok(!text.includes("\u2014"), `${name}/${file}`);
     }
     assert.ok(!read(`docs/${bucket}/${name}.md`).includes("shared artifact writing reference"));

@@ -51,6 +51,10 @@ They were removed. They cost attention on every run without a demonstrated benef
 
 The agent can continue with the work that does not depend on it. The check that needed it stays unmet, so the ticket is not committed as finished.
 
+**What do the open items in the final report mean for me?**
+
+Each one says which behavior or check it affects, why it is still open and what happens next. Only the ones you have to decide come with options and a recommendation. The rest are for your information, such as a problem that belongs to another ticket or a check that could not run.
+
 **Does it close the issue or deploy?**
 
 No, unless you separately authorize it.
@@ -61,7 +65,8 @@ No, unless you separately authorize it.
 - Your unrelated uncommitted changes are still there afterwards, and absent from the commit.
 - An undecided failure case comes back to you as a question rather than as a default in the code.
 - The review result appears before the commit does.
-- The final report leads with what changed and what is still unverified.
+- The final report is in your working language and leads with what changed and what is still unverified.
+- You can act on each open item without asking what it means.
 
 ## Where it fits
 

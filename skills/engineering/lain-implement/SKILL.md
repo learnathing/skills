@@ -4,7 +4,9 @@ description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
 
-The completion report leads with what changed and what remains blocked or unverified, then the commit, checks and review dispositions.
+The completion report leads with what changed and what remains blocked or unverified, then the commit, checks and review dispositions. Write it in the user's working language, leaving gate states, identifiers and code untranslated.
+
+Each open, blocked or out-of-scope item must make sense to a reader who did not follow the work: name the affected behaviour or check, why it is still open and the next step, and give any ticket, scenario ID or status value with its title or meaning. Only for an item the user must decide, add when it happens, who it affects, the options and your recommendation.
 
 # Implement
 
